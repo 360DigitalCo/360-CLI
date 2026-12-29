@@ -86,8 +86,10 @@ jobs:
 
           dpkg-deb --info "$package"
 
-          dpkg-deb --contents "$package" \
-            | grep -E '/usr/bin/360$|/usr/share/360-cli/360.sh$|/usr/share/360-cli/chat.py$'
+          contents="$(dpkg-deb --contents "$package")"
+          printf '%s\\n' "$contents" | grep -F '/usr/bin/360'
+          printf '%s\\n' "$contents" | grep -F '/usr/share/360-cli/360.sh'
+          printf '%s\\n' "$contents" | grep -F '/usr/share/360-cli/chat.py'
 
       - name: Create GitHub release
         if: github.ref_type == 'tag'
