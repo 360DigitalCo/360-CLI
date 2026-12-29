@@ -10,6 +10,7 @@ from __future__ import annotations
 import getpass
 import json
 import os
+import re
 import select
 import sys
 import time
@@ -611,7 +612,25 @@ def fetch_messages(api, room):
     return list(reversed(rows))
 
 
+def filter_profanity(text):
+    substitutions = {
+        "a": "[a4@]", "b": "[b8]", "c": "[ck]", "e": "[e3]",
+        "f": "[f]", "g": "[g9]", "i": "[i1!|]", "o": "[o0]",
+        "s": "[s5$]", "t": "[t7+]",
+    }
+    words = ("fuck", "shit", "bitch", "cunt", "bastard")
+    for word in words:
+        parts = [substitutions.get(char, re.escape(char)) for char in word]
+        pattern = re.compile(
+            r"(?<![a-z])" + r"[\\s_.\\-*]*".join(parts) + r"(?![a-z])",
+            re.IGNORECASE,
+        )
+        text = pattern.sub(lambda match: "*" * len(match.group(0)), text)
+    return text
+
+
 def send_message(api, user_id, profile, room, text):
+    text = filter_profanity(text)
     payload = {
         "user_id": user_id,
         "username": profile.get("username") or profile.get("email") or "User",
