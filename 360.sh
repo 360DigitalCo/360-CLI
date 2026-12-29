@@ -315,6 +315,9 @@ show_help(){
     360 convert 10 km miles  Unit conversion
     360 net            Network diagnostics
     360 repo           360 GitHub repository stats
+    360 login          Sign in to your 360 account
+    360 logout         Sign out on this device
+    360 chat           Open native terminal chat
     360 history        Search history
     360 status         System + service status
     360 settings       CLI settings
@@ -939,6 +942,17 @@ PY
   pause
 }
 
+chat_cli(){
+  local helper="$ROOT_DIR/chat.py"
+  if [[ ! -f "$helper" ]]; then
+    printf '%sNative chat helper is missing. Reinstall 360 CLI.%s\n' "$ERR" "$RESET" >&2
+    return 1
+  fi
+  env "360_SUPABASE_URL=${BASE_URL%/functions/v1}" \
+    "360_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
+    python3 "$helper" "$@"
+}
+
 settings(){
   while true; do
     title "360 Settings"
@@ -1014,6 +1028,9 @@ run_command(){
       ;;
     net|network|diagnostics) network_diagnostics;;
     repo|repository) show_repo;;
+    login) chat_cli login;;
+    logout) chat_cli logout;;
+    chat) chat_cli chat "$@";;
     history) show_history;;
     status) show_status;;
     help|-h|--help) show_help;;
@@ -1053,7 +1070,7 @@ while true; do
     9) unit_convert;;
     10) network_diagnostics;;
     11) show_repo;;
-    12) open_web 'https://360-search.com/chat.html';;
+    12) chat_cli chat;;
     13) open_web 'https://360-search.com/games.html';;
     14) open_web 'https://360-search.com/apps.html';;
     15) settings;;

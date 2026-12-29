@@ -15,6 +15,9 @@
 `360 convert {VALUE} FROM {TO}`
 `360 net`
 `360 repo`
+`360 login`
+`360 logout`
+`360 chat`
 `360 history`
 `360 status`
 `360 settings`
@@ -31,3 +34,10 @@
 `360 repo` - live GitHub repository stats for 360DigitalCo/360, including stars, forks, open issues, default branch, and total commits.
 
 The interactive menu exposes these as Dictionary, Unit Converter, Network Diagnostics, and Repository.
+
+
+## Native 360 Chat
+
+The Chat menu item and `360 chat` open a terminal chat client that connects to the same 360 account and Supabase chat rooms as the website. Sign in once with `360 login`; the CLI stores a refresh token in `~/.config/360-cli/chat-session.json` with user-only file permissions. Passwords are never saved. Use `360 logout` to revoke the session on this device.
+
+The terminal client supports the public `#general` room, channels in servers you have joined, existing direct messages, starting a DM with `:dm USERNAME`, joining public servers with `:discover`, and live message updates while the terminal is open. It uses the installed Python standard library and polls for new messages every two seconds. File uploads, voice notes, reactions, and moderation controls remain available on the website.
