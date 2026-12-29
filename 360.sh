@@ -948,8 +948,8 @@ chat_cli(){
     printf '%sNative chat helper is missing. Reinstall 360 CLI.%s\n' "$ERR" "$RESET" >&2
     return 1
   fi
-  360_SUPABASE_URL="${BASE_URL%/functions/v1}" \
-    360_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+  env "360_SUPABASE_URL=${BASE_URL%/functions/v1}" \
+    "360_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
     python3 "$helper" "$@"
 }
 
