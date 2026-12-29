@@ -13,6 +13,7 @@ mkdir -p \
   "$PKG/usr/share/360-cli/ui"
 
 install -m 0755 "$ROOT_DIR/360.sh" "$PKG/usr/share/360-cli/360.sh"
+install -m 0644 "$ROOT_DIR/chat.py" "$PKG/usr/share/360-cli/chat.py"
 
 if [[ -f "$ROOT_DIR/ui/banner.txt" ]]; then
   install -m 0644 "$ROOT_DIR/ui/banner.txt" "$PKG/usr/share/360-cli/ui/banner.txt"
