@@ -656,7 +656,6 @@ def send_message(api, user_id, profile, room, text):
     else:
         if room["type"] == "channel":
             payload["channel_id"] = room["id"]
-            payload["server_id"] = room.get("server_id")
         api.request("rest/v1/messages", method="POST", payload=payload, prefer="return=minimal")
 
 
@@ -868,7 +867,7 @@ def chat(api, session, profile):
             elif command == "/tableflip":
                 message = "(╯°□°）╯︵ ┻━┻"
             elif command == "/unflip":
-                message = "┬─┬ノ ( º _ ºノ)"
+                message = "┬─┬ノ( º _ ºノ)"
             else:
                 print("That slash command is not available in the CLI. Use the website for moderation commands.")
                 continue
