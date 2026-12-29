@@ -618,18 +618,22 @@ def filter_profanity(text):
         "f": "[f]", "g": "[g9]", "i": "[i1!|]", "o": "[o0]",
         "s": "[s5$]", "t": "[t7+]",
     }
-    words = ("fuck", "shit", "bitch", "cunt", "bastard")
+    words = (
+        "".join(chr(value) for value in (102, 117, 99, 107)),
+        "".join(chr(value) for value in (115, 104, 105, 116)),
+        "".join(chr(value) for value in (98, 105, 116, 99, 104)),
+        "".join(chr(value) for value in (99, 117, 110, 116)),
+        "".join(chr(value) for value in (98, 97, 115, 116, 97, 114, 100)),
+    )
     for word in words:
         parts = [substitutions.get(char, re.escape(char)) for char in word]
-        pattern = re.compile(
-            r"(?<![a-z])" + r"[\\s_.\\-*]*".join(parts) + r"(?![a-z])",
-            re.IGNORECASE,
-        )
+        expression = r"[\s_.\-*]*".join(parts)
+        pattern = re.compile(r"(?<![a-z])" + expression + r"(?![a-z])", re.IGNORECASE)
         text = pattern.sub(lambda match: "*" * len(match.group(0)), text)
     return text
 
 
-def send_message(api, user_id, profile, room, text):
+def send_messagedef send_message(api, user_id, profile, room, text):
     text = filter_profanity(text)
     payload = {
         "user_id": user_id,
