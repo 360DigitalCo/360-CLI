@@ -679,10 +679,10 @@ def print_messages(messages, seen, force=False):
 def load_room(api, room, seen, initial=False):
     messages = fetch_messages(api, room)
     if initial:
-        messages = messages[-30:]
         for message in messages:
             if message.get("id"):
                 seen.add(str(message["id"]))
+        messages = messages[-30:]
         if messages:
             print("\nRecent messages")
             for message in messages:
@@ -876,6 +876,8 @@ def chat(api, session, profile):
             print("Messages are limited to 4,000 characters.")
             continue
         try:
+            profile = get_profile(api, user_id)
+            check_chat_access(profile)
             send_message(api, user_id, profile, room, message)
             poll()
         except ChatError as exc:
