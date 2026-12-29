@@ -87,9 +87,9 @@ jobs:
           dpkg-deb --info "$package"
 
           contents="$(dpkg-deb --contents "$package")"
-          printf '%s\\n' "$contents" | grep -F '/usr/bin/360'
-          printf '%s\\n' "$contents" | grep -F '/usr/share/360-cli/360.sh'
-          printf '%s\\n' "$contents" | grep -F '/usr/share/360-cli/chat.py'
+          printf '%s\n' "$contents" | grep -F '/usr/bin/360'
+          printf '%s\n' "$contents" | grep -F '/usr/share/360-cli/360.sh'
+          printf '%s\n' "$contents" | grep -F '/usr/share/360-cli/chat.py'
 
       - name: Create GitHub release
         if: github.ref_type == 'tag'
