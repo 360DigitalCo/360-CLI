@@ -414,7 +414,7 @@ def list_rooms(api, user_id):
 def choose_room(rooms):
     print("\nYour 360 Chat rooms")
     for index, room in enumerate(rooms, start=1):
-        marker = "DM" if room["type"] == "dm" else ("#" if room["type"] in ("public", "channel") else "")
+        marker = "DM" if room["type"] == "dm" else ("#" if room["type"] == "public" else "")
         print("  {:>2}. {} {}".format(index, marker, room["label"]))
     print("  Enter for #general")
     while True:
@@ -633,7 +633,7 @@ def filter_profanity(text):
     return text
 
 
-def send_messagedef send_message(api, user_id, profile, room, text):
+def send_message(api, user_id, profile, room, text):
     text = filter_profanity(text)
     payload = {
         "user_id": user_id,
@@ -818,8 +818,11 @@ def chat(api, session, profile):
                 print("  :quit            Leave chat")
                 print("  /me TEXT         Send an action-style message")
             elif command == "rooms":
-                rooms = list_rooms(api, user_id)
-                switch_to(choose_room(rooms))
+                try:
+                    rooms = list_rooms(api, user_id)
+                    switch_to(choose_room(rooms))
+                except ChatError as exc:
+                    print("Could not load rooms: " + str(exc))
             elif command == "dm":
                 if not argument:
                     print("Usage: :dm USERNAME")
